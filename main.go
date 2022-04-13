@@ -21,7 +21,7 @@ func main() {
 	engine.GET("/", routers.Index)
 	engine.GET("/oauth/authorize", oauth.Authorize)
 	engine.POST("/oauth/authorize", oauth.Authorize)
-	engine.GET("/oauth/token", oauth.Token)
+	engine.POST("/oauth/token", oauth.Token)
 	engine.GET("/api/core/me", oauth.Me)
 	engine.Run(":8080")
 }
