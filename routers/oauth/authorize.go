@@ -32,6 +32,7 @@ func Authorize(ctx *gin.Context) {
 			Username:          username,
 			Email:             strings.ToLower(username) + "@romitou.fr",
 			AuthorizationCode: uuid.New().String(),
+			AccessToken:       uuid.New().String(),
 		}
 		storage.AddUser(user)
 		redirectUri, _ := url.QueryUnescape(ctx.Query("redirect_uri"))
@@ -51,7 +52,7 @@ func Token(ctx *gin.Context) {
 	}
 	user := storage.GetUser(ctx.PostForm("code"))
 	ctx.JSON(200, gin.H{
-		"access_token": user.AuthorizationCode,
+		"access_token": user.AccessToken,
 	})
 	return
 }
