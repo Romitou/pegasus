@@ -1,0 +1,10 @@
+# Auto detect text files and perform LF normalization
+* text=auto eol=lf
+
+# Explicitly identify Go files
+*.go text diff=go
+
+# Exclude UI templates and vendor assets from GitHub Linguist language statistics
+*.html linguist-detectable=false
+templates/** linguist-detectable=false
+assets/** linguist-vendored
