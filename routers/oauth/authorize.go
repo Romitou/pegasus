@@ -18,11 +18,13 @@ func Authorize(ctx *gin.Context) {
 	}
 	switch ctx.Request.Method {
 	case "GET":
-		ctx.HTML(http.StatusOK, "oauth.html", gin.H{})
+		ctx.HTML(http.StatusOK, "oauth.html", gin.H{
+			"Service": "Skript-MC Parser",
+		})
 	case "POST":
 		username := ctx.PostForm("username")
 		if username == "" {
-			ctx.Redirect(http.StatusBadRequest, "/oauth/login")
+			ctx.Redirect(http.StatusBadRequest, "/oauth/authorize")
 			return
 		}
 		user := &structs.User{
