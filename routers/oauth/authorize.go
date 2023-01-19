@@ -19,7 +19,7 @@ func Authorize(ctx *gin.Context) {
 	switch ctx.Request.Method {
 	case "GET":
 		ctx.HTML(http.StatusOK, "oauth.html", gin.H{
-			"Service": "Skript-MC Parser",
+			"Service": "Skript-MC",
 		})
 	case "POST":
 		username := ctx.PostForm("username")
@@ -33,6 +33,10 @@ func Authorize(ctx *gin.Context) {
 			Email:             strings.ToLower(username) + "@romitou.fr",
 			AuthorizationCode: uuid.New().String(),
 			AccessToken:       uuid.New().String(),
+			PrimaryGroup: structs.PrimaryGroup{
+				ID:   1,
+				Name: "default",
+			},
 		}
 		storage.AddUser(user)
 		redirectUri, _ := url.QueryUnescape(ctx.Query("redirect_uri"))
